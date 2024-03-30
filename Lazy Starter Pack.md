@@ -1,11 +1,14 @@
 If you are not interested in how HPC operates, and just want to set up a python environment to run your code, then use the following steps to get started.
 # Interactive Sessions
+
+**Road Map: Login to HPC -> request for CPU/GPU node -> create/activate singularity with conda installed -> activate conda -> run your python code inside the terminal**
+
 ## First Time Setup
-#### Step1: Connect to NYU VPN/Wifi, log in to greene in terminal/vscode
+### Step1: Connect to NYU VPN/Wifi, log in to greene in terminal/vscode
 ```
 ssh <netid>@greene.hpc.nyu.edu
 ```
-#### Step2: Change to your scratch directory
+### Step2: Change to your scratch directory
 You should always save your data in scratch directory.<br>
 Replace `<netid>` with your own.
 
@@ -13,7 +16,7 @@ Replace `<netid>` with your own.
 cd /scratch/<netid>
 ```
 
-#### Step3: Request an interactive CPU/GPU session
+### Step3: Request an interactive CPU/GPU session
 It's always a good practice to request for a CPU/GPU node before running any code. <br> 
 Download the shell script I wrote for requesting CPU/GPU nodes.
 ```
@@ -36,7 +39,7 @@ Run the script to request a CPU/GPU node.
 </details>
 
 
-#### Step4: Setup the singularity environment with conda
+### Step4: Setup the singularity environment with conda
 You can consider `singularity` as a container that wraps up all small programs in python libraries into one large file. In this way, you won't be bothered with errors cause by exceeding quota of file number. <br>
 Good news is that you don't have to setup singularity with conda installed from scratch any more. <br>
 Download the shell script for setting and launching singularity.
@@ -56,7 +59,7 @@ Run the script to setup singularity and conda.
 	- `Open on demand jupyter notebook?`: The way of running jupyter notebook on hpc is using `open on demand`. Some operations need to be done to enable your conda environment to be recognized by notebook. Type 'y' to let the script do the work for you.
 </details>
 
-#### Step5: Activate the singularity and conda environment
+### Step5: Activate the singularity and conda environment
 Run the sample script again, and type in your singularity folder name that you created in the previous step.
 ```
 ./chslauncher.sh
@@ -73,7 +76,7 @@ source /ext3/env.sh
 	- `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
 </details>
 
-#### Step6: Double check the conda environment, and start coding
+### Step6: Double check the conda environment, and start coding
 When this script is finished, you will see a new folder in your scratch directory named as your singularity folder name. That's where everything used for running python is stored.
 
 
@@ -121,7 +124,8 @@ source /ext3/env.sh
 
 Then you can start testing your python scripts. Just that easy.
 
-# Open On Demand Jupyter Notebook 
+#
+ Open On Demand Jupyter Notebook 
 To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/).
 
 The [official ood guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/open-ondemand-ood-with-condasingularity#h.pjqb0en5ivqf) has a nice illustration on how to use the gui. 
