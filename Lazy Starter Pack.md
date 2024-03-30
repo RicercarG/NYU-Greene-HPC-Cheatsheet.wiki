@@ -37,16 +37,6 @@ Run the script to request a CPU/GPU node.
 > - `Time (hours)`: This is the maximum time you can use the CPU/GPU node. I recommend 4 or 6 hours.
 
 
-<details>
-	<summary style="color:orange">What runtime configuration shall I use?</summary>
-	- `CPU number`: In most cases, having 1 or 2 is sufficient.<br>
-	- `GPU number`: Should be based on your project. If you don't know GPU parallel computing, then require for 1, or 0 for no GPU.<br>
-	- `GPU Type`: A100 40GB is the fastest but you have to wait for a long time to get allocated; V100 32GB is in the middle, RTX8000 48GB is the slowest, but easy to get access.
-	- `Memory (GB)`: This is the memory for CPUs. 64 works in most cases.
-	- `Time (hours)`: This is the maximum time you can use the CPU/GPU node. I recommend 4 or 6 hours.
-</details>
-
-
 ### Step4: Setup the singularity environment with conda
 You can consider `singularity` as a container that wraps up all small programs in python libraries into one large file. In this way, you won't be bothered with errors cause by exceeding quota of file number. <br>
 Good news is that you don't have to setup singularity with conda installed from scratch any more. <br>
@@ -59,13 +49,13 @@ Run the script to setup singularity and conda.
 ```
 ./chslauncher.sh
 ```
-<details>
-	<summary style="color:orange">What do these prompted options mean during installation?</summary>
-	- `Name Your Singularity Folder`: Since you can have multiple singularity environments, you should give a unique name to your singularity folder. <span style="color:orange">You will use this name to activate your singularity environment.</span> It's a good practice to set up a new singularity environment for each project.<br>
-	- `cuda version`: This should be based on your project. If not specified, cuda 11.8 works for most cases.<br>
-	- `Size of overlay`: This decides how large and how many python libraries you can install. For LLM or Diffusers projects, I empirically recommand `overlay-50G-10M`.
-	- `Open on demand jupyter notebook?`: The way of running jupyter notebook on hpc is using `open on demand`. Some operations need to be done to enable your conda environment to be recognized by notebook. Type 'y' to let the script do the work for you.
-</details>
+
+>**What do these prompted options mean during installation?**
+> - `Name Your Singularity Folder`: Since you can have multiple singularity environments, you should give a unique name to your singularity folder. **You will use this name to activate your singularity environment.** It's a good practice to set up a new singularity environment for each project.
+> - `cuda version`: This should be based on your project. If not specified, cuda 11.8 works for most cases.
+> - `Size of overlay`: This decides how large and how many python libraries you can install. For LLM or Diffusers projects, I empirically recommand `overlay-50G-10M`.
+> - `Open on demand jupyter notebook?`: The way of running jupyter notebook on hpc is using `open on demand`. Some operations need to be done to enable your conda environment to be recognized by notebook. Type 'y' to let the script do the work for you.
+
 
 ### Step5: Activate the singularity and conda environment
 Run the sample script again, and type in your singularity folder name that you created in the previous step.
@@ -78,11 +68,10 @@ Now you can activate conda by typing
 source /ext3/env.sh
 ```
 **I didn't include this in the shell script because it's important to remember activating conda each time you enter a singularity overlay.**<br>
-<details>
-	<summary style="color:orange">What's the different between Read and Write mode?</summary>
-	- `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. <br>
-	- `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
-</details>
+
+>**What's the different between Read and Write mode?**
+> - `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. <br>
+> - `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
 
 ### Step6: Double check the conda environment, and start coding
 When this script is finished, you will see a new folder in your scratch directory named as your singularity folder name. That's where everything used for running python is stored.
@@ -105,7 +94,7 @@ You can also check python and pip using `which python` and `which pip`. Their pa
 Now you are all set. Install your python libaries, and run python using `python file.py`, just like you do in the terminal on your local machine. <br>Note that vscode python debugger won't work in HPC, so you have to test the code in vscode integrated terminal.
 
 ***
-**If you want to quit the singularity, or meet any other problems, check the [trouble shooting](Troubleshooting.md) guide.**
+**If you want to quit the singularity, or meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.**
 
 ## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
@@ -132,8 +121,7 @@ source /ext3/env.sh
 
 Then you can start testing your python scripts. Just that easy.
 
-#
- Open On Demand Jupyter Notebook 
+# Open On Demand Jupyter Notebook 
 To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/).
 
 The [official ood guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/open-ondemand-ood-with-condasingularity#h.pjqb0en5ivqf) has a nice illustration on how to use the gui. 
