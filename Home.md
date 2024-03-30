@@ -1,5 +1,5 @@
-* Basic Knowledge <- The elementary but essential knowledge you need to know before using HPC
-	* [Prerequisits](Basic Knowledge#prerequisits)
+* [[Basic Knowledge|Basic Knowledge]] <- The elementary but essential knowledge you need to know before using HPC
+	* [[Prerequisits|Basic Knowledge#prerequisits]]
 	* [Access HPC](Basic Knowledge#access-hpc)
 	* [HPC File System](Basic Knowledge#hpc-file-system)
 * [Quick Start for Conda Environment](Quick Start for Conda Environment) <- Check this if you are lazy and just want to get your python code running
