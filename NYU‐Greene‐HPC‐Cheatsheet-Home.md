@@ -1,4 +1,3 @@
-# NYU-Greene-HPC-Cheatsheet
 A beginner guide for getting started with running python on nyu greene hpc, featuring conda environment setup wizards.
 
 
