@@ -2,7 +2,7 @@
 	* [[Prerequisits|Basic Knowledge#prerequisits]]
 	* [[Access HPC|Basic Knowledge#access-hpc]]
 	* [[HPC File System|Basic Knowledge#hpc-file-system]]
-* [[Quick Start for Conda Environment|Lazy Starter Pack]] <- Check this if you are lazy and just want to get your python code running
+* [[Quick Start for Conda Environment|Lazy Launcher]] <- Check this if you just want to get your python code running
 * [[Manual Setup|Manual Setup]]
 * [[Trouble Shooting|Trouble Shooting]]
 	* [[How can I quit python/singualrity/runtime?|Trouble Shooting#how-can-i-quit]]
