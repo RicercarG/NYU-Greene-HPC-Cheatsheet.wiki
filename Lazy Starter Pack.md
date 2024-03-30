@@ -29,6 +29,14 @@ Run the script to request a CPU/GPU node.
 ```
 (fun fact: chs stands for cheatsheet. Typing the full name is too tiring.)
 
+>**What runtime configuration shall I use?**
+> - `CPU number`: In most cases, having 1 or 2 is sufficient.
+> - `GPU number`: Should be based on your project. If you don't know GPU parallel computing, then require for 1, or 0 for no GPU.
+> - `GPU Type`: A100 40GB is the fastest but you have to wait for a long time to get allocated; V100 32GB is in the middle, RTX8000 48GB is the slowest, but easy to get access.
+> - `Memory (GB)`: This is the memory for CPUs. 64 works in most cases.
+> - `Time (hours)`: This is the maximum time you can use the CPU/GPU node. I recommend 4 or 6 hours.
+
+
 <details>
 	<summary style="color:orange">What runtime configuration shall I use?</summary>
 	- `CPU number`: In most cases, having 1 or 2 is sufficient.<br>
