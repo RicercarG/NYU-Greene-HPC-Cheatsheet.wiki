@@ -1,7 +1,6 @@
-# Quick Start for Conda Environment
 If you are not interested in how HPC operates, and just want to set up a python environment to run your code, then use the following steps to get started.
-## Interactive Sessions
-### First Time Setup
+# Interactive Sessions
+## First Time Setup
 #### Step1: Connect to NYU VPN/Wifi, log in to greene in terminal/vscode
 ```
 ssh <netid>@greene.hpc.nyu.edu
@@ -97,7 +96,7 @@ Now you are all set. Install your python libaries, and run python using `python 
 ***
 **If you want to quit the singularity, or meet any other problems, check the [trouble shooting](Troubleshooting.md) guide.**
 
-### Afterwards
+## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
 
 Change to your scratch directory
@@ -122,7 +121,7 @@ source /ext3/env.sh
 
 Then you can start testing your python scripts. Just that easy.
 
-## Open On Demand Jupyter Notebook 
+# Open On Demand Jupyter Notebook 
 To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/).
 
 The [official ood guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/open-ondemand-ood-with-condasingularity#h.pjqb0en5ivqf) has a nice illustration on how to use the gui. 

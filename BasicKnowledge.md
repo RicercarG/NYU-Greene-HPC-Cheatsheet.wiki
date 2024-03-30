@@ -25,10 +25,10 @@ If you see your terminal prompt changes to `netid@log-n:~$`, then you are succes
 
 
 ### Option2: Connect through vscode
-#### Step1: 
+**Step1**: 
 Install the `Remote - SSH` extension in vscode. You can find it by searching `Remote - SSH` in the extension marketplace.
 
-#### Step2:
+**Step2**:
 Open command palette (using `F1`) and type `Remote-SSH: Connect to Host...`. You will see a list of hosts that you have connected to before. Click on `Add New SSH Host...`, then type in
 ```
 <netid>@greene.hpc.nyu.edu

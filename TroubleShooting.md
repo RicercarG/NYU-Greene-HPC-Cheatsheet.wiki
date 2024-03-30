@@ -1,19 +1,17 @@
-# Trouble Shooting
-
-## How Can I quit?
+# How Can I quit?
 * `Ctrl + C` for killing a running python program (or other running programs) in terminal (not sure for windows, but it works for mac and linux)
 * `Ctrl + D` or type `exit` for exitting the singularity container
 * Type `exit` for exitting a CPU/GPU node that you are in 
 * To kill a running job, type `scancel <jobid>`. You can see all your job ids using `squeue -u <netid>` (replace <netid> with your own)
 
 
-## How Can I jump back when kicked off by accident?
+# How Can I jump back when kicked off by accident?
 Sometimes you might be kicked off from hpc by accident, and lost everything when you login back. In most cases, your interactive CPU/GPU jobs will be killed, and you have to start everything again. However, you can try your luck to jump back to your cpu/gpu node by:
 * See the running job using `squeue -u <netid>` (replace <netid> with your own). Find the <node-name> you want under `NODELIST`
 * Log back in using `ssh <node-name>`. 
 
 
-## Disk Quota Exceeded 
+# Disk Quota Exceeded 
 * Check disk storage
 If you encounter the problem of "Disk quota exceeded", don't panic, you can check your disk storage by:
 
@@ -32,7 +30,7 @@ for d in $(find $(pwd) -maxdepth 1 -mindepth 1 -type d | sort -u); do n_files=$(
 Delete files in `$Home` (most probably python packages), then you will be fine
 
 
-## "Man-In-The-Middle" Warning
+# "Man-In-The-Middle" Warning
 If you see warning like 
 ```
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -56,7 +54,7 @@ Host *.hpc.nyu.edu
 Now you can login HPC without seeing the warning.
 
 
-## Could not login server through vscode
+# Could not login server through vscode
 If you successfully logged in HPC through vscode before, but now you cannot it is most probably because of "Disk quota exceeded". You can login with terminal and check disk quota using `myquota`. 
 If use find `.vscode-server` contains a lot of files, then delete them and you will be fine:
 ```
@@ -67,8 +65,8 @@ The reason is mainly because you installed too many extensions in vscode. After 
 
 
 
-## Out of Memory Error
-### Check GPU Status
+# Out of Memory Error
+## Check GPU Status
 When encounting error of "CUDA out of memory", you might want to monitor the GPU memory usage. You can check the GPU memory usage by:
 ```
 nvidia-smi
@@ -80,14 +78,14 @@ watch -n 1 nvidia-smi
 I personally recommend logging in the same GPU node using two terminals, one for running your code, the other for monitoring the GPU memory usage. It's easy to do in both terminal and vscode integrated terminal. <br>
 Check [this](#how-can-i-jump-back-when-kicked-off-by-accident) for how to jump to the desired node.
 
-### Check CPU Status
+## Check CPU Status
 ```
 ssh <node-name>
 top -u $USER
 ```
 
 
-## Could not open singularity environment
+# Could not open singularity environment
 If you encounter the following error
 ```
 FATAL:   while loading overlay images: failed to open overlay image ...
@@ -104,5 +102,5 @@ If you open the overlay in `Read and Write` mode in login node, and you are kick
 
 The recommended way is to open the overlay in `Read and Write` mode in CPU/GPU node only when you want to install python packages, and open in `Read only` mode in all other cases. 
 
-## Some linux commands could not be executed
+# Some linux commands could not be executed
 If commands like `myquota`, `squeue`, `scancel` could not be executed, then probably you are inside the singularity environment. You can only use these commands outside the singularity environment. <br>
