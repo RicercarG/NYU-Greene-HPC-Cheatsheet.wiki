@@ -1,9 +1,7 @@
-A beginner guide for getting started with running python on nyu greene hpc, featuring conda environment setup wizards.
+**Table of Contents**
 
+***
 
-Feel free to raise an issue if you have any questions. 
-
-# Table of Contents
 * Basic Information
 	* [Prerequisits](BasicKnowledge.md#prerequisits)
 	* [Access HPC](BasicKnowledge.md#access-hpc)
