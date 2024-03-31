@@ -58,5 +58,5 @@ Another place to store your data, ideal for high I/O data that may bottleneck on
 
 ***
 **Now that you understand the basic of HPC. <br>
-Move on to the [Quick Start](QuickStart.md) guide to get your python code running. <br>
-Or check the [Manual Setup](MaunalSetup.md) guide to set up your own conda and singularity environment.**
+Move on to the [[Quick Start|Lazy Launcher]] guide to get your python code running. <br>
+Or check the [[Manual Setup|Manual Setup]] guide to set up your own conda and singularity environment.**

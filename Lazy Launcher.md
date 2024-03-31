@@ -1,7 +1,7 @@
 If you are not interested in how HPC operates, and just want to set up a python environment to run your code, then use the following steps to get started.
 # Interactive Sessions (verbose)
 
-**Road Map: Login to HPC -> request for CPU/GPU node -> create/activate singularity with conda installed -> activate conda -> run your python code inside the terminal**
+Interactive session allows you to run your python code in the terminal just like you do on your local machine. This is ideal for testing your code and debugging. However the session will be terminated if you close the terminal or vscode. 
 
 ## First Time Setup
 ### Step1: Log in to greene in terminal/vscode
@@ -122,7 +122,7 @@ Then you can start testing your python scripts. Just that easy.
 
 # Open On Demand Jupyter Notebook 
 ### Step0: Make your singularity environment compatible with jupyter notebook
-You need to create a python environment that can be recognized by the notebook. Everything is the same as setting up/opening singularity environment for interactive sessions. 
+You need to create a python environment that can be recognized by the notebook. Everything is the same as [[setting up/opening singularity environment for interactive sessions|#afterwards]]. 
 
 The only thing you should notice that type 'y' if prompted `Do you want to use this python environment in open on demand jupyter notebook?` when setting up a new singularity, or select `setup this environment for jupyter notebook in OOD` when launching existing singularity environment. 
 
@@ -143,9 +143,49 @@ Also never use `!pip install` in jupyter notebook, as it will install packages i
 
 
 ### Step2: Go to Open On Demand in your browser
-
 To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/), and start an interactive juptyer notebook session.
 
 The [official ood guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/open-ondemand-ood-with-condasingularity#h.pjqb0en5ivqf) has a nice illustration on how to use the gui. 
 
 You don't need to be bothered with steps for setting up singularity and conda environment in the offical guide, since we've already done that in Step0.
+
+# SLURM Batch Jobs
+
+SLURM is a job scheduler that allows you to run your code in the background, and will keep running even if you close the terminal or vscode. This is ideal for running large-scale experiments that take a long time to finish. However the session will be terminated if your code has bugs, so make sure to test your code in interactive sessions first.
+
+### Step0: Have Your Singularity Environment Setup
+Same as all above, you should have your singularity environment ready before submitting a batch job. 
+
+### Step1: Download SLURM script template
+I can't help you setup everything automatically, since this time you are actually writing a automation script yourself. I did write a template for you to start with. 
+```
+wget https://raw.githubusercontent.com/RicercarG/NYU-Greene-HPC-Cheatsheet/main/sbatch_template.slurm
+```
+Download this to whatever folder that is convenient for you, and rename it as you wish.
+
+### Step2: Open the template and modify it
+Open the template with your favorate text editor, and modify the following lines:
+
+- Replace `YourEXT3PATH.ext3` with the path to your singularity overlay.
+- Replace `YourSIFPATH.sif` with the path to your singularity image.
+>You can find the path by running my cheatsheet launcher script
+```
+/scratch/$USER/chslauncher.sh
+```
+>After entering your singularity folder name, you will see paths to your overlay and singularity printed in green color. Paste them into the template accordingly.
+
+- Replace `REPLACE THIS WITH YOUR COMMANDS` with your actual python commands. All commands should be the same as you type in terminal in an interactive session.
+
+>For example, if you want to run `mycode.py`, then replace it with `python mycode.py`.
+
+### Step3: Submit the job, and wait for it to finish
+To submit the job, run the command like below:
+```
+sbatch sbatch_template.slurm
+```
+After you submit the job, you can check the status of your job by
+```
+squeue -u $USER
+```
+Anything printed in your code will be written to `slurm-**job*id**.out`
+
