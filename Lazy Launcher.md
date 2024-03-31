@@ -122,7 +122,7 @@ Then you can start testing your python scripts. Just that easy.
 
 # Open On Demand Jupyter Notebook 
 ### Step0: Make your singularity environment compatible with jupyter notebook
-You need to create a python environment that can be recognized by the notebook. Everything is the same as [[setting up/opening singularity environment for interactive sessions|#afterwards]]. 
+You need to create a python environment that can be recognized by the notebook. Everything is the same as [[setting up/opening singularity environment for interactive sessions|Lazy Launcher#afterwards]]. 
 
 The only thing you should notice that type 'y' if prompted `Do you want to use this python environment in open on demand jupyter notebook?` when setting up a new singularity, or select `setup this environment for jupyter notebook in OOD` when launching existing singularity environment. 
 
