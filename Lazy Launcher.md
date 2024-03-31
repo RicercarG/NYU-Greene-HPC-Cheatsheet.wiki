@@ -1,10 +1,11 @@
 If you are not interested in how HPC operates, and just want to set up a python environment to run your code, then use the following steps to get started.
-# Interactive Sessions
+# Interactive Sessions (verbose)
 
 **Road Map: Login to HPC -> request for CPU/GPU node -> create/activate singularity with conda installed -> activate conda -> run your python code inside the terminal**
 
 ## First Time Setup
-### Step1: Connect to NYU VPN/Wifi, log in to greene in terminal/vscode
+### Step1: Log in to greene in terminal/vscode
+Remember to connect to NYU VPN/Wifi
 ```
 ssh <netid>@greene.hpc.nyu.edu
 ```
@@ -17,7 +18,7 @@ cd /scratch/<netid>
 ```
 
 ### Step3: Request an interactive CPU/GPU session
-It's always a good practice to request for a CPU/GPU node before running any code. <br> 
+It's always a good practice to request for a CPU/GPU node before running any code, check [Best Practice on Greene](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/best-practices)] for more.<br> 
 Download the shell script I wrote for requesting CPU/GPU nodes.
 ```
 wget https://raw.githubusercontent.com/RicercarG/NYU-Greene-HPC-Cheatsheet/main/chsdevice.sh
@@ -67,8 +68,6 @@ Now you can activate conda by typing
 ```
 source /ext3/env.sh
 ```
-**I didn't include this in the shell script because it's important to remember activating conda each time you enter a singularity overlay.**<br>
-
 >**What's the different between Read and Write mode?**
 > - `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. <br>
 > - `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
@@ -114,7 +113,7 @@ Activate/Create the singularity environment
 ./chslauncher.sh
 ```
 
-Activate conda inside singularity (and also activate/create your conda environment if necessary)
+Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary)
 ```
 source /ext3/env.sh
 ```
@@ -122,20 +121,31 @@ source /ext3/env.sh
 Then you can start testing your python scripts. Just that easy.
 
 # Open On Demand Jupyter Notebook 
-To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/).
-
-The [official ood guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/open-ondemand-ood-with-condasingularity#h.pjqb0en5ivqf) has a nice illustration on how to use the gui. 
-
-You don't need to be bothered with steps for setting up singularity and conda environment in the offical guide, if you follow the instructions below:
-
+### Step0: Make your singularity environment compatible with jupyter notebook
 You need to create a python environment that can be recognized by the notebook. Everything is the same as setting up/opening singularity environment for interactive sessions. 
 
 The only thing you should notice that type 'y' if prompted `Do you want to use this python environment in open on demand jupyter notebook?` when setting up a new singularity, or select `setup this environment for jupyter notebook in OOD` when launching existing singularity environment. 
 
 This should only be done once for each singularity.
 
-When installing package in the conda environment in order to use then in jupyter notebook, remember to activate 
+### Step1: Install python packages you need for your notebook
+With the singularity environment activated, activate conda
+```
+source /ext3/env.sh' remember to activate 
+```
+Then activate conda base environment before installing packages
 ```
 conda activate base
 ```
-Empirically, if you don't, your package will not be recognized in jupyter notebook. All packages you install using `!pip` inside notebook will go to `/home/$USER/.local`, which will probably exceed your quota.
+You might find this redundant. However, empirically, if you don't, your package will not be recognized in jupyter notebook. (I'm not sure why this happens). 
+
+Also never use `!pip install` in jupyter notebook, as it will install packages in your home directory rather than in singularity, which will exceed your quota. 
+
+
+### Step2: Go to Open On Demand in your browser
+
+To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/), and start an interactive juptyer notebook session.
+
+The [official ood guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/software/open-ondemand-ood-with-condasingularity#h.pjqb0en5ivqf) has a nice illustration on how to use the gui. 
+
+You don't need to be bothered with steps for setting up singularity and conda environment in the offical guide, since we've already done that in Step0.
