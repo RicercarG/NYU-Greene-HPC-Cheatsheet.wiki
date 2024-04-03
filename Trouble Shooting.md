@@ -1,14 +1,38 @@
 # How Can I quit?
-* `Ctrl + C` for killing a running python program (or other running programs) in terminal (not sure for windows, but it works for mac and linux)
-* `Ctrl + D` or type `exit` for exitting the singularity container
-* Type `exit` for exitting a CPU/GPU node that you are in 
-* To kill a running job, type `scancel <jobid>`. You can see all your job ids using `squeue -u <netid>` (replace <netid> with your own)
+* For killing a running python (or other) programs in terminal: `Ctrl + C` 
+* For exiting a singularity container: `Ctrl + D` or type `exit`
+* For exiting a CPU/GPU node that you are in: `exit`
+* To cancel a slurm job, type `scancel <jobid>`. You can see all your job ids using `squeue -u <netid>` (replace `<netid>` with your own)
 
 
 # How Can I jump back when kicked off by accident?
 Sometimes you might be kicked off from hpc by accident, and lost everything when you login back. In most cases, your interactive CPU/GPU jobs will be killed, and you have to start everything again. However, you can try your luck to jump back to your cpu/gpu node by:
-* See the running job using `squeue -u <netid>` (replace <netid> with your own). Find the <node-name> you want under `NODELIST`
+* See the running job using `squeue -u <netid>` (replace `<netid>` with your own). Find the `<node-name>` under `NODELIST`
 * Log back in using `ssh <node-name>`. 
+
+
+# "Man-In-The-Middle" Warning
+If you see warning like 
+```
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+```
+when trying to login HPC, don't be alarmed. That's an issue caused by HPC having multiple login nodes. Check the [offical guide for ssh configuration](https://sites.google.com/nyu.edu/nyu-hpc/training-support/general-hpc-topics/tunneling-and-x11-forwarding) if you are interested.
+
+
+To avoid this, simply open ssh config file at `~/.ssh/config` **on your local machine** with your favorite text editor (you might need to create a config file if it doesn't exist), and add the following lines:
+```
+Host *.hpc.nyu.edu
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR
+```
+Now you can login HPC without seeing the warning.
 
 
 # Disk Quota Exceeded 
@@ -29,29 +53,6 @@ for d in $(find $(pwd) -maxdepth 1 -mindepth 1 -type d | sort -u); do n_files=$(
 
 Delete files in `$Home` (most probably python packages), then you will be fine
 
-
-# "Man-In-The-Middle" Warning
-If you see warning like 
-```
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-
-IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
-Someone could be eavesdropping on you right now (man-in-the-middle attack)!
-It is also possible that a host key has just been changed.
-```
-when trying to login HPC, don't be alarmed. That's an issue caused by HPC having multiple login nodes.
-
-
-To avoid this, simply open ssh config file at `~/.ssh/config` with your favorite text editor, and add the following lines:
-```
-Host *.hpc.nyu.edu
-  StrictHostKeyChecking no
-  UserKnownHostsFile /dev/null
-  LogLevel ERROR
-```
-Now you can login HPC without seeing the warning.
 
 
 # Could not login server through vscode

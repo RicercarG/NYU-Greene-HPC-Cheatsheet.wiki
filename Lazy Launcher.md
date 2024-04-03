@@ -1,17 +1,18 @@
 If you are not interested in how HPC operates, and just want to set up a python environment to run your code, then use the following steps to get started.
-# Interactive Sessions (verbose)
+# Interactive Sessions
 
-Interactive session allows you to run your python code in the terminal just like you do on your local machine. This is ideal for testing your code and debugging. However the session will be terminated if you close the terminal or vscode. 
+Interactive session allows you to run your python code in the terminal just like you do on your local machine. This is **ideal for testing your code and debugging**. However the session will be terminated if you close the terminal or vscode. 
 
 ## First Time Setup
 ### Step1: Log in to greene in terminal/vscode
-Remember to connect to NYU VPN/Wifi
+Remember to connect to NYU VPN/Wifi.
 ```
 ssh <netid>@greene.hpc.nyu.edu
 ```
+Replace `<netid>` with your own.
 ### Step2: Change to your scratch directory
 You should always save your data in scratch directory.<br>
-Replace `<netid>` with your own.
+
 
 ```
 cd /scratch/<netid>
@@ -92,8 +93,7 @@ You can also check python and pip using `which python` and `which pip`. Their pa
 
 Now you are all set. Install your python libaries, and run python using `python file.py`, just like you do in the terminal on your local machine. <br>Note that vscode python debugger won't work in HPC, so you have to test the code in vscode integrated terminal.
 
-***
-**If you want to quit the singularity, or meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.**
+> **If you want to quit the singularity, or meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.**
 
 ## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
@@ -151,7 +151,7 @@ You don't need to be bothered with steps for setting up singularity and conda en
 
 # SLURM Batch Jobs
 
-SLURM is a job scheduler that allows you to run your code in the background, and will keep running even if you close the terminal or vscode. This is ideal for running large-scale experiments that take a long time to finish. However the session will be terminated if your code has bugs, so make sure to test your code in interactive sessions first.
+SLURM is a job scheduler that allows you to run your code in the background, and will keep running even if you close the terminal or vscode. This is **ideal for running large-scale experiments that take a long time to finish**. However the session will be terminated if your code has bugs, so make sure to test your code in interactive sessions first.
 
 ### Step0: Have Your Singularity Environment Setup
 Same as all above, you should have your singularity environment ready before submitting a batch job. 
@@ -187,5 +187,5 @@ After you submit the job, you can check the status of your job by
 ```
 squeue -u $USER
 ```
-Anything printed in your code will be written to `slurm-**job*id**.out`
+Anything printed in your code will be written to `slurm-******.out`
 
