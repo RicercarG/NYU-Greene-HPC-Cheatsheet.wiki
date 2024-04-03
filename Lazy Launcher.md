@@ -19,7 +19,7 @@ cd /scratch/<netid>
 ```
 
 ### Step3: Request an interactive CPU/GPU session
-It's always a good practice to request for a CPU/GPU node before running any code, check [Best Practice on Greene](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/best-practices)] for more.<br> 
+It's always a good practice to request for a CPU/GPU node before running any code, check [Best Practice on Greene](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/best-practices) for more.<br> 
 Download the shell script I wrote for requesting CPU/GPU nodes.
 ```
 wget https://raw.githubusercontent.com/RicercarG/NYU-Greene-HPC-Cheatsheet/main/chsdevice.sh
