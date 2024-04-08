@@ -105,3 +105,19 @@ The recommended way is to open the overlay in `Read and Write` mode in CPU/GPU n
 
 # Some linux commands could not be executed
 If commands like `myquota`, `squeue`, `scancel` could not be executed, then probably you are inside the singularity environment. You can only use these commands outside the singularity environment. <br>
+
+# Lazy Launcher Script Related
+## Conda environment installation failed
+If activated your conda environment inside singularity using `source /ext3/env.sh`, and typed `which conda`, but nothing shows up, then something probably went wrong during the installation.
+
+If you have the chance to see the error message during installation, and you find `ERROR: cannot verify repo.continuum.io's certificate`, then you can try the following:
+
+Rerun the script `./chslauncher.sh`, and select `"reinstall conda inside the singularity"` to reinstall conda.
+
+If the problem still exists, try to run the script by 
+```
+./chslauncher.sh --no-check-certificate
+```
+Select "reinstall conda inside the singularity"` to reinstall conda.
+
+Note that the `--no-check-certificate` flag is not recommended for security reasons, but it's the only way to bypass the certificate verification in singularity so far. I've double checked that the downloaded link for miniconda is the same as that in the official guide, so it should be safe to use.

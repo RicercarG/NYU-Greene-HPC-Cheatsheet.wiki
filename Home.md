@@ -16,3 +16,6 @@
 	* [[Could not open singularity environment|Trouble Shooting#could-not-open-singularity-environment]]
 	* [[Some linux commands could not be executed|Trouble Shooting#some-linux-commands-could-not-be-executed]]
 * [[Useful Tricks|Useful Tricks]]
+
+# Important updates
+- 🔥 [2024.4.7] Bug fix for handling conda installation failure in Lazy Launcher. Check [[ this part of troubleshooting|Conda environment installation failed ]] for detail.

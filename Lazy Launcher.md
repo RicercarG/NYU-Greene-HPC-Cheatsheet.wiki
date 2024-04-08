@@ -81,13 +81,11 @@ Once you activated your conda environment inside singularity using `source /ext3
 ```
 which conda
 ```
-If you see `/ext3/miniconda3/bin/conda`, then you are good to go. <br>
+- If you see `/ext3/miniconda3/bin/conda`, then you are good to go. <br>
 
-If you get message like `Illegal option --` `Usage: /usr/bin/which [-a] args`, Don' panic, run 
-```
-unset -f which
-```
-Then type `which conda` again. <br>
+- If you get message like `Illegal option --` `Usage: /usr/bin/which [-a] args`, Don' panic, run `unset -f which`, then type `which conda` again. <br>
+
+- **If you can't see anything after typing `which conda`, check [[ this part of troubleshooting|Conda environment installation failed ]] for help.**
 
 You can also check python and pip using `which python` and `which pip`. Their path should be `/ext3/miniconda3/bin/python` and `/ext3/miniconda3/bin/pip` respectively. <br>
 
