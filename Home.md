@@ -18,4 +18,4 @@
 * [[Useful Tricks|Useful Tricks]]
 
 # Important updates
-- 🔥 [2024.4.7] Bug fix for handling conda installation failure in Lazy Launcher. Check [[ this part of troubleshooting|Conda environment installation failed ]] for detail.
+- 🔥 [2024.4.7] Bug fix for handling conda installation failure in Lazy Launcher. Check [[ this part of troubleshooting|Trouble Shooting#conda-environment-installation-failed ]] for detail.
