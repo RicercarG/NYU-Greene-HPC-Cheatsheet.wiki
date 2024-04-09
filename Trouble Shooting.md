@@ -1,14 +1,70 @@
 # How Can I quit?
-* For killing a running python (or other) programs in terminal: `Ctrl + C` 
-* For exiting a singularity container: `Ctrl + D` or type `exit`
-* For exiting a CPU/GPU node that you are in: `exit`
-* To cancel a slurm job, type `scancel <jobid>`. You can see all your job ids using `squeue -u <netid>` (replace `<netid>` with your own)
+### Quit a running python (or other) program in terminal
+Use `Ctrl + C`
+### Exit the singularity environment
+Use `Ctrl + D` or type `exit`
+### Exit a CPU/GPU node that you are in
+Type `exit`
+### Cancel a slurm job or CPU/GPU node
+See all your job ids using (replace `<netid>` with your own)
+```
+squeue -u <netid>
+```
+Find the `<jobid>`, and then cancel that job using
+```
+scancel <jobid>
+```
 
 
 # How Can I jump back when kicked off by accident?
 Sometimes you might be kicked off from hpc by accident, and lost everything when you login back. In most cases, your interactive CPU/GPU jobs will be killed, and you have to start everything again. However, you can try your luck to jump back to your cpu/gpu node by:
-* See the running job using `squeue -u <netid>` (replace `<netid>` with your own). Find the `<node-name>` under `NODELIST`
-* Log back in using `ssh <node-name>`. 
+
+See all your job ids using (replace `<netid>` with your own)
+```
+squeue -u <netid>
+```
+Find the `<node-name>` under `NODELIST`, and then log back in using
+```
+ssh <node-name>
+```
+
+
+# Could not open singularity environment
+If you encounter the following error
+```
+FATAL:   while loading overlay images: failed to open overlay image ...
+```
+It's most probably because you are trying to open the singularity environment while another process is writing the overlay. <br>
+
+There are two possible situations:
+### 1. You opened the overlay in a CPU/GPU node:
+You have to kill that job.
+type (replace `<netid>` with your own)
+```
+squeue -u <netid>
+```
+Find the `<jobid>`, and then kill that job using
+```
+scancel <jobid>
+```
+You do have to require for the CPU/GPU again, but that's the only way to solve this issue.
+
+### 2.You opened the overlay in a login node:
+Unfortunately you have to **delete the overlay** and start again.
+
+If you set up the singularity with my bash script, you can simply reset the singularity environemnt by rerunning the script
+```
+./chslauncher.sh
+```
+ and select `reinstall singularity env`. However, you do have to reinstall the python packages you installed before.
+
+### Some Extra tips:
+> The command for opening the singularity environment is: `singularity exec --nv --bind $data_dir --overlay $overlay:rw $singularity_file /bin/bash`, here `:rw` stands for `Read and Write` mode, and you can change it to `:ro` for `Read only` mode.
+
+>An singularity overlay could only be opened in multiple processes using `Read Only` mode.
+
+>The recommended way is to open the overlay in `Read and Write` mode in CPU/GPU node only when you want to install python packages, and open in `Read only` mode in all other cases.
+
 
 
 # "Man-In-The-Middle" Warning
@@ -86,22 +142,7 @@ top -u $USER
 ```
 
 
-# Could not open singularity environment
-If you encounter the following error
-```
-FATAL:   while loading overlay images: failed to open overlay image ...
-```
-It's most probably because you are trying to open the singularity environment while another process is writing the overlay. <br>
 
-The command for opening the singularity environment is: `singularity exec --nv --bind $data_dir --overlay $overlay:rw $singularity_file /bin/bash`, here `:rw` stands for `Read and Write` mode, and you can change it to `:ro` for `Read only` mode. <br>
-
-An singularity overlay could only be opened in multiple processes using `Read Only` mode. <br>
-
-If you open the overlay in `Read and Write` mode in a CPU/GPU node, <span style="color:orange"> then go to that node and exit the overlay, or kill that node </span>. Go back and check [How Can I Quit](#how-can-i-quit) for instructions.<br>
-
-If you open the overlay in `Read and Write` mode in login node, and you are kicked off from HPC by accident, <span style="color:orange"> then unfortunately you have to delete the overlay and start again. </span> <br>
-
-The recommended way is to open the overlay in `Read and Write` mode in CPU/GPU node only when you want to install python packages, and open in `Read only` mode in all other cases. 
 
 # Some linux commands could not be executed
 If commands like `myquota`, `squeue`, `scancel` could not be executed, then probably you are inside the singularity environment. You can only use these commands outside the singularity environment. <br>

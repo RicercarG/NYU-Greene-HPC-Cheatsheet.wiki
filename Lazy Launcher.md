@@ -64,20 +64,22 @@ Run the sample script again, and type in your singularity folder name that you c
 ```
 ./chslauncher.sh
 ```
-If you see your terminal prompt changes to `singularity:~$`, then you are successfully activated the singularity environment. <br>
-Now you can activate conda by typing
-```
-source /ext3/env.sh
-```
+
 >**What's the different between Read and Write mode?**
-> - `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. <br>
+> - `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. 
 > - `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
+
+If you see your terminal prompt changes to `singularity:~$`, then you are successfully activated the singularity environment.
 
 ### Step6: Double check the conda environment, and start coding
 When this script is finished, you will see a new folder in your scratch directory named as your singularity folder name. That's where everything used for running python is stored.
 
+Now you can activate conda by typing
+```
+source /ext3/env.sh
+```
 
-Once you activated your conda environment inside singularity using `source /ext3/env.sh`, check your conda path by
+Check your conda path by
 ```
 which conda
 ```
