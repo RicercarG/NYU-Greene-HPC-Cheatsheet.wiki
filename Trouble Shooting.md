@@ -37,7 +37,7 @@ FATAL:   while loading overlay images: failed to open overlay image ...
 It's most probably because you are trying to open the singularity environment while another process is writing the overlay. <br>
 
 There are two possible situations:
-### 1. You opened the overlay in a CPU/GPU node:
+### 1. If the overlay is opened in a CPU/GPU node:
 You have to kill that job.
 type (replace `<netid>` with your own)
 ```
@@ -49,7 +49,7 @@ scancel <jobid>
 ```
 You do have to require for the CPU/GPU again, but that's the only way to solve this issue.
 
-### 2.You opened the overlay in a login node:
+### 2. If the overlay is opened in a login node:
 Unfortunately you have to **delete the overlay** and start again.
 
 If you set up the singularity with my bash script, you can simply reset the singularity environemnt by rerunning the script
