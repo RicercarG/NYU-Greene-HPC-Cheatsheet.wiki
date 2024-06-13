@@ -18,18 +18,36 @@ You should always save your data in scratch directory.<br>
 cd /scratch/<netid>
 ```
 
-### Step3: Request an interactive CPU/GPU session
+
+### Step3: Clone this cheatsheet repository and setup
+```
+git clone https://github.com/RicercarG/NYU-Greene-HPC-Cheatsheet.git
+```
+Change to the cheatsheet directory
+```
+cd NYU-Greene-HPC-Cheatsheet
+```
+Grant the permission to the `run_setup.sh` script
+```
+chmod +rx run_setup.sh
+```
+Run the script for setting up some essential commands to `~/.bashrc` file, which will make your life easier.
+```
+./run_setup.sh
+```
+
+### Step4: Request an interactive CPU/GPU session
 It's always a good practice to request for a CPU/GPU node before running any code, check [Best Practice on Greene](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/greene/best-practices) for more.<br> 
 Download the shell script I wrote for requesting CPU/GPU nodes.
+Run the script to request a CPU/GPU node. (fun fact: chs stands for cheatsheet. Typing the full name is too tiring.)
 ```
-wget https://raw.githubusercontent.com/RicercarG/NYU-Greene-HPC-Cheatsheet/main/chsdevice.sh
-chmod +rx chsdevice.sh
+chsdevice.sh
 ```
-Run the script to request a CPU/GPU node.
+or using the alias shortcut
 ```
-./chsdevice.sh
+cdv
 ```
-(fun fact: chs stands for cheatsheet. Typing the full name is too tiring.)
+Here `chsdevice.sh` and `cdv` command calls the same script. Note that you can call this script wherever directory you are in.
 
 >**What runtime configuration shall I use?**
 > - `CPU number`: In most cases, having 1 or 2 is sufficient.
@@ -39,18 +57,21 @@ Run the script to request a CPU/GPU node.
 > - `Time (hours)`: This is the maximum time you can use the CPU/GPU node. I recommend 4 or 6 hours.
 
 
-### Step4: Setup the singularity environment with conda
+### Step5: Setup the singularity environment with conda
 You can consider `singularity` as a container that wraps up all small programs in python libraries into one large file. In this way, you won't be bothered with errors cause by exceeding quota of file number. <br>
 Good news is that you don't have to setup singularity with conda installed from scratch any more. <br>
 Download the shell script for setting and launching singularity.
-```
-wget https://raw.githubusercontent.com/RicercarG/NYU-Greene-HPC-Cheatsheet/main/chslauncher.sh
-chmod +rx chslauncher.sh
-```
+
 Run the script to setup singularity and conda.
 ```
-./chslauncher.sh
+chslauncher.sh
 ```
+or using the alias shortcut
+```
+clc
+```
+Here `chslauncher.sh` and `clc` command also calls the same script. Note that you can call this script wherever directory you are in. For convenience, I will use `clc` in the following steps.
+
 
 >**What do these prompted options mean during installation?**
 > - `Name Your Singularity Folder`: Since you can have multiple singularity environments, you should give a unique name to your singularity folder. **You will use this name to activate your singularity environment.** It's a good practice to set up a new singularity environment for each project.
@@ -59,10 +80,10 @@ Run the script to setup singularity and conda.
 > - `Open on demand jupyter notebook?`: The way of running jupyter notebook on hpc is using `open on demand`. Some operations need to be done to enable your conda environment to be recognized by notebook. Type 'y' to let the script do the work for you.
 
 
-### Step5: Activate the singularity and conda environment
+### Step6: Activate the singularity and conda environment
 Run the sample script again, and type in your singularity folder name that you created in the previous step.
 ```
-./chslauncher.sh
+clc
 ```
 
 >**What's the different between Read and Write mode?**
@@ -78,8 +99,12 @@ Now you can activate conda by typing
 ```
 source /ext3/env.sh
 ```
+or using the alias shortcut
+```
+se
+```
 
-Check your conda path by
+And then, Check your conda path by
 ```
 which conda
 ```
@@ -98,25 +123,22 @@ Now you are all set. Install your python libaries, and run python using `python 
 ## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
 
-Change to your scratch directory
+Change to your scratch directory:
 ```
 cd /scratch/<netid>
 ```
 
-Request a CPU/GPU node
-```
-./chsdevice.sh
-```
+Request a CPU/GPU node:
 
-Activate/Create the singularity environment
-```
-./chslauncher.sh
-```
+`cdv` or `chsdevice.sh`
 
-Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary)
-```
-source /ext3/env.sh
-```
+Activate/Create the singularity environment:
+
+`clc` or `chslauncher.sh`
+
+Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary):
+
+`se` or `source /ext3/env.sh`
 
 Then you can start testing your python scripts. Just that easy.
 
@@ -129,10 +151,9 @@ The only thing you should notice that type 'y' if prompted `Do you want to use t
 This should only be done once for each singularity.
 
 ### Step1: Install python packages you need for your notebook
-With the singularity environment activated, activate conda
-```
-source /ext3/env.sh' remember to activate 
-```
+With the singularity environment activated, activate conda using
+
+`se` or `source /ext3/env.sh`
 Then activate conda base environment before installing packages
 ```
 conda activate base
@@ -168,10 +189,8 @@ Open the template with your favorate text editor, and modify the following lines
 
 - Replace `YourEXT3PATH.ext3` with the path to your singularity overlay.
 - Replace `YourSIFPATH.sif` with the path to your singularity image.
->You can find the path by running my cheatsheet launcher script
-```
-/scratch/$USER/chslauncher.sh
-```
+>These two paths will be printed when you activate singulairty environment using launcher script of this cheatsheet: `clc` or `chslauncher.sh`
+
 >After entering your singularity folder name, you will see paths to your overlay and singularity printed in green color. Paste them into the template accordingly.
 
 - Replace `REPLACE THIS WITH YOUR COMMANDS` with your actual python commands. All commands should be the same as you type in terminal in an interactive session.
