@@ -141,7 +141,14 @@ ssh <node-name>
 top -u $USER
 ```
 
+# SSL Certificate Error
+If you encounter the error of `SSL certificate problem: unable to get local issuer certificate`, you can try to use the following command in terminal to address this problem:
+```
+export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+```
+You could add this line to your `~/.bashrc` file to make it permanent.
 
+If you have used `run_setup.sh` in lazy launcher script, then you should never encounter this problem. However, if you do, please raise an issue to let me know.
 
 
 # Some linux commands could not be executed
