@@ -35,8 +35,8 @@ alias lsdu='du -d 1 . -h'
 alias lsfn='for d in $(find $(pwd) -maxdepth 1 -mindepth 1 -type d | sort -u); do n_files=$(find $d | wc -l); echo $d $n_files; done'
 
 # add shortcut for opening cheatsheet scipts
-alias cdv='/scratch/$USER/chsdevice.sh'
-alias clc='/scratch/$USER/chslauncher.sh'
+alias cdv='/scratch/$USER/NYU-Greene-HPC-Cheatsheet/chsdevice.sh'
+alias clc='/scratch/$USER/NYU-Greene-HPC-Cheatsheet/chslauncher.sh'
 ```
 3. After saving the file, you need to source the bashrc file to apply the changes by typing:
 ```
