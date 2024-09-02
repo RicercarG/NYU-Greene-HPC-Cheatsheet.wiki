@@ -5,7 +5,7 @@ The elementary but essential knowledge you need to know before using HPC
 * [[HPC File System|Basic Knowledge#hpc-file-system]]
 
 # Setup Environment for Python
-* **[[Quick Start for Conda Environment|Lazy Launcher]] <- Check this if you just want to get your python code running**
+* 🌟[[Quick Start for Conda Environment|Lazy Launcher]] <- Check this if you just want to get your python code running
 * [[Manual Setup|Manual Setup]]
 
 # Trouble Shooting
@@ -22,7 +22,7 @@ The elementary but essential knowledge you need to know before using HPC
 * [[SSL Certificate Error|Trouble Shooting#ssl-certificate-error]]
 * [[Lazy Launcher Script Related|Trouble Shooting#lazy-launcher-script-related]]
 
-*🔥 Stands for Frequently Asked by Beginners*
+(Legend: 🔥 Stands for Frequently Asked by Beginners)
 
 # Advanced Topics
 <!-- * [[Useful Tricks|Useful Tricks]] -->
