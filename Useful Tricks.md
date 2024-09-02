@@ -44,7 +44,15 @@ You can create shortcuts for frequently used commands.
     ```
     If you added `src` alias above, then the next time you can simply type `src` to apply the changes.
 
-# Sharing Your Files with Others
+
+
+# Some Useful Linux Commands
+* delete files by file name recursively
+```
+rm -rf `find . -type $filetype -name $filename`
+```
+
+# Sharing Your Files with Other HPC Users
 In HPC, you can grant access to your files to others by changing the permission settings. Here is how you can do it. (You can also check the [official guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/hpc-storage/data-management/sharing-data-on-hpc) for more details.)
 
 ## Basic Knowledge with ACL(Access Control List)
@@ -64,15 +72,18 @@ setfacl -Rm u:user2:rwx /scratch/user1/project/weights
 ```
 **Note that you have to give `user2` at least read and execute permission to all parent folders of `weights`, in order to access the files in `weights`.** In this example, we give `user2` read and execute permission to parent folders, and read, write, and execute permission to the `weights` folder.
 
+# Sending Files across Different Devices
+If you want to send files between two devices, for example HPC and your local machine, one way is using `scp` in command line. Here is how you can do it:
 
-# Access through iPad
-In some cases, you may want to access HPC through your iPad. After trying out a bunch of terminal apps, I kept [iSH](https://apps.apple.com/us/app/ish-shell/id1436902243as) my favorite. iSH basically emulates x86 and installs an Alpine Linux on your iPad. Most importantly, it's clean and free.
+Suppose you want to send a file from HPC to your local machine, then **in the terminal of your local machine**, type:
+```
+scp <netid>@dtn.hpc.nyu.edu:/path/to/your/hpc/file /path/to/your/local/directory
+```
+Here, replace <netid> with your own. Similar to `cp` command in linux, the argument of `scp` is the source file and second argument is the destination directory.
 
-# Some Useful Linux Commands
-* delete files by file name recursively
-```
-rm -rf `find . -type $filetype -name $filename`
-```
+Note that you have to use `dtn.hpc.nyu.edu` to access HPC files instead of `greene.hpc.nyu.edu`.
+
+
 
 # AWS S3 Connection
 If your project workflow involves AWS, for example, you want to use AWS S3 to store your data, you can set up the AWS CLI in HPC. Here is how you can do it.
@@ -118,3 +129,6 @@ If your project workflow involves AWS, for example, you want to use AWS S3 to st
     ```
     aws s3 cp /path/to/your/directory s3://your-bucket-name/ --recursive --profile <your-profile-name>
     ```
+
+# Access through iPad
+In some cases, you may want to access HPC through your iPad. After trying out a bunch of terminal apps, I kept [iSH](https://apps.apple.com/us/app/ish-shell/id1436902243as) my favorite. iSH basically emulates x86 and installs an Alpine Linux on your iPad. Most importantly, it's clean and free.

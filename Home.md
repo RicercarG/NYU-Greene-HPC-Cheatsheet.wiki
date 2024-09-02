@@ -28,9 +28,10 @@ The elementary but essential knowledge you need to know before using HPC
 <!-- * [[Useful Tricks|Useful Tricks]] -->
 * [[Setup ssh key pairs|Useful Tricks#setup-ssh-key-pairs]]
 * [[Bash Alias (shortcuts)|Useful Tricks#bash-alias-shortcuts]]
-* [[Sharing Your Files with Others|Useful Tricks#sharing-your-files-with-others]]
-* [[Access through iPad|Useful Tricks#access-through-ipad]]
+* [[Some Useful Linux Commands|Useful Tricks#some-useful-linux-commands]]
+* [[Sharing Your Files with Other HPC Users|Useful Tricks#sharing-your-files-with-other-hpc-users]]
 * [[AWS S3 Connection|Useful Tricks#aws-s3-connection]]
+* [[Access through iPad|Useful Tricks#access-through-ipad]]
 
 # Important updates
 - [2024.6.13] The file structure has undergone a significant change. Now you can clone the entire repo. **If you have used this cheatsheet before, please first remove `chsdevice.sh` and `chslauncher.sh` on your hpc. Then follow the updated wiki instruction to setup your environment.** New features are as following:
