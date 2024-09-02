@@ -72,7 +72,7 @@ setfacl -Rm u:user2:rwx /scratch/user1/project/weights
 ```
 **Note that you have to give `user2` at least read and execute permission to all parent folders of `weights`, in order to access the files in `weights`.** In this example, we give `user2` read and execute permission to parent folders, and read, write, and execute permission to the `weights` folder.
 
-# Sending Files across Different Devices
+# Sending Files from/to HPC
 If you want to send files between two devices, for example HPC and your local machine, one way is using `scp` in command line. Here is how you can do it:
 
 Suppose you want to send a file from HPC to your local machine, then **in the terminal of your local machine**, type:
