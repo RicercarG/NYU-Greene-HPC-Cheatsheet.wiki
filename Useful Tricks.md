@@ -45,7 +45,7 @@ You can create shortcuts for frequently used commands.
     If you added `src` alias above, then the next time you can simply type `src` to apply the changes.
 
 # Sharing Your Files with Others
-In HPC, you can grant access to your files to others by changing the permission settings. Here is how you can do it.
+In HPC, you can grant access to your files to others by changing the permission settings. Here is how you can do it. (You can also check the [official guide](https://sites.google.com/nyu.edu/nyu-hpc/hpc-systems/hpc-storage/data-management/sharing-data-on-hpc) for more details.)
 
 ## Basic Knowledge with ACL(Access Control List)
 * Levels of permission: `r` (read), `w` (write), `x` (execute)
