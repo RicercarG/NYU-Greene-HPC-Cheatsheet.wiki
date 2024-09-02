@@ -79,7 +79,7 @@ Suppose you want to send a file from HPC to your local machine, then **in the te
 ```
 scp <netid>@dtn.hpc.nyu.edu:/path/to/your/hpc/file /path/to/your/local/directory
 ```
-Here, replace <netid> with your own. Similar to `cp` command in linux, the argument of `scp` is the source file and second argument is the destination directory.
+Here, replace <netid> with your own. Similar to `cp` command in linux, the first argument of `scp` is the source file and second argument is the destination directory.
 
 Note that you have to use `dtn.hpc.nyu.edu` to access HPC files instead of `greene.hpc.nyu.edu`.
 

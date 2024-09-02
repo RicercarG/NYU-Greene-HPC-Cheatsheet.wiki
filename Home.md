@@ -30,7 +30,7 @@ The elementary but essential knowledge you need to know before using HPC
 * [[Bash Alias (shortcuts)|Useful Tricks#bash-alias-shortcuts]]
 * [[Some Useful Linux Commands|Useful Tricks#some-useful-linux-commands]]
 * [[Sharing Your Files with Other HPC Users|Useful Tricks#sharing-your-files-with-other-hpc-users]]
-* [[Sending Files from/to HPC|Useful Tricks#sending-files-across-devices]]
+* [[Sending Files Across Devices|Useful Tricks#sending-files-across-devices]]
 * [[AWS S3 Connection|Useful Tricks#aws-s3-connection]]
 * [[Access through iPad|Useful Tricks#access-through-ipad]]
 
