@@ -92,7 +92,7 @@ clc
 
 If you see your terminal prompt changes to `singularity:~$`, then you are successfully activated the singularity environment.
 
-### Step6: Double check the conda environment, and start coding
+### Step7: Double check the conda environment, and start coding
 When this script is finished, you will see a new folder in your scratch directory named as your singularity folder name. That's where everything used for running python is stored.
 
 Now you can activate conda by typing
@@ -123,24 +123,25 @@ Now you are all set. Install your python libaries, and run python using `python 
 ## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
 
-Change to your scratch directory:
+[1] Change to your scratch directory:
 ```
 cd /scratch/<netid>
 ```
 
-Request a CPU/GPU node:
+[2] Request a CPU/GPU node:
 
 `cdv` or `chsdevice.sh`
 
-Activate/Create the singularity environment:
+[3] Activate/Create the singularity environment:
 
 `clc` or `chslauncher.sh`
 
-Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary):
+[4] Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary):
 
 `se` or `source /ext3/env.sh`
 
-Then you can start testing your python scripts. Just that easy.
+Then you can start testing your python scripts. Just that easy. 
+>Tips: If you are new to using conda on linux, you can google or prompt chatgpt with `How to create conda environment on linux?` for help.
 
 # Open On Demand Jupyter Notebook 
 ### Step0: Make your singularity environment compatible with jupyter notebook
@@ -187,13 +188,14 @@ Download this to whatever folder that is convenient for you, and rename it as yo
 ### Step2: Open the template and modify it
 Open the template with your favorate text editor, and modify the following lines:
 
-- Replace `YourEXT3PATH.ext3` with the path to your singularity overlay.
-- Replace `YourSIFPATH.sif` with the path to your singularity image.
+[1] Replace `YourEXT3PATH.ext3` with the path to your singularity overlay.
+
+[2] Replace `YourSIFPATH.sif` with the path to your singularity image.
 >These two paths will be printed when you activate singulairty environment using launcher script of this cheatsheet: `clc` or `chslauncher.sh`
 
 >After entering your singularity folder name, you will see paths to your overlay and singularity printed in green color. Paste them into the template accordingly.
 
-- Replace `REPLACE THIS WITH YOUR COMMANDS` with your actual python commands. All commands should be the same as you type in terminal in an interactive session.
+[3] Replace `REPLACE THIS WITH YOUR COMMANDS` with your actual python commands. All commands should be the same as you type in terminal in an interactive session.
 
 >For example, if you want to run `mycode.py`, then replace it with `python mycode.py`.
 
