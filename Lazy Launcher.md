@@ -70,7 +70,7 @@ or using the alias shortcut
 ```
 clc
 ```
-Here `chslauncher.sh` and `clc` command also calls the same script. Note that you can call this script wherever directory you are in. For convenience, I will use `clc` in the following steps.
+Here `chslauncher.sh` and `clc` command calls the same script. Note that you can call this script wherever directory you are in. For convenience, I will use `clc` in the following steps.
 
 
 >**What do these prompted options mean during installation?**
@@ -86,7 +86,7 @@ Run the sample script again, and type in your singularity folder name that you c
 clc
 ```
 
->**What's the different between Read and Write mode?**
+>**What's the difference between Read and Write mode?**
 > - `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. 
 > - `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
 
@@ -118,7 +118,7 @@ You can also check python and pip using `which python` and `which pip`. Their pa
 
 Now you are all set. Install your python libaries, and run python using `python file.py`, just like you do in the terminal on your local machine. <br>Note that vscode python debugger won't work in HPC, so you have to test the code in vscode integrated terminal.
 
-> **If you want to quit the singularity, or meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.**
+> If you want to quit the singularity, or meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.
 
 ## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
