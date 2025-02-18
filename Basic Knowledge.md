@@ -56,6 +56,72 @@ This is where you can archive your large data. It's not often used.
 ### Vast [space2TB/files5M]
 Another place to store your data, ideal for high I/O data that may bottleneck on the scratch file system. I don't use it personally.
 
+
+
+## Connect to GitHub Using SSH Keys
+
+> Refering to the github official guide: [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+
+**Step1: Generate new SSH Key**
+
+Login to your HPC, and type:
+
+```
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+(Replace "your_email@example.com" with your own github account email)
+
+Then, You will be prompted:
+```
+> Enter a file in which to save the key ($HOME/.ssh/id_ed25519):
+```
+
+Press `Enter` to use the defualt key path of `$HOME/.ssh/id_ed25519`, or you can type your own desired path.
+
+Now if you go to folder `~/.ssh`, you may find files `id_ed25519` and `id_ed25519.pub`, which are your generated ssh keypair.
+
+
+
+**Step2: Add Private SSH Key in HPC** 
+
+First, start a ssh-agent
+
+```
+eval "$(ssh-agent -s)"
+```
+
+Second, add your ssh key
+
+```
+ssh-add ~/.ssh/id_ed25519
+```
+
+In our case, the ssh key is the default `~/.ssh/id_ed25519`, if you didn't use the default path at **step1**, then replace it with your own desired path.
+
+
+
+**Step3: Add Public SSH Key to your GitHub**
+
+We assume that you've already got a github account.
+
+First, print out your public ssh key using:
+
+```
+cat ~/.ssh/id_ed25519.pub
+```
+
+Copy the content in `~/.ssh/id_ed25519.pub`
+
+Then, login to Github -> Click your profile on the top right corner -> Go to **Settings** -> Click on **SSH and GPG keys** on the left side bar.
+
+Now click the **<span style="color: blue">New SSH Key</span>** button, paste your public ssh key into **Key** section, and type whatever you like in **Title** section.
+
+Finally, check the permission to Read/write if applicable.
+
+:tada: Congratulations! Your've logged in to GitHub on Greene HPC!
+
+
 ***
 **Now that you understand the basic of HPC. <br>
 Move on to the [[Quick Start|Lazy Launcher]] guide to get your python code running. <br>

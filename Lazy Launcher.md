@@ -123,20 +123,29 @@ Now you are all set. Install your python libaries, and run python using `python 
 ## Afterwards
 The next time you login to HPC after setting up, all you need to do are:
 
-[1] Change to your scratch directory:
+**Step 1** 
+
+Change to your scratch directory:
+
 ```
 cd /scratch/<netid>
 ```
 
-[2] Request a CPU/GPU node:
+**Step 2** 
+
+Request a CPU/GPU node:
 
 `cdv` or `chsdevice.sh`
 
-[3] Activate/Create the singularity environment:
+**Step 3** 
+
+Activate/Create the singularity environment:
 
 `clc` or `chslauncher.sh`
 
-[4] Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary):
+**Step 4** 
+
+Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary):
 
 `se` or `source /ext3/env.sh`
 

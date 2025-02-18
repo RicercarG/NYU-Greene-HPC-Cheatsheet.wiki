@@ -1,10 +1,13 @@
 # Basic Knowledge
+
 The elementary but essential knowledge you need to know before using HPC
 * [[Prerequisits|Basic Knowledge#prerequisits]]
 * [[Access HPC|Basic Knowledge#access-hpc]]
 * [[HPC File System|Basic Knowledge#hpc-file-system]]
+* [[Connect to GitHub Using SSH Keys|Basic Knowledge#connect-to-github-using-ssh-keys]]
 
 # Setup Environment for Python
+
 * 🌟[[Quick Start for Conda Environment|Lazy Launcher]] <- Check this if you just want to get your python code running
 * [[Manual Setup|Manual Setup]]
 
