@@ -98,9 +98,9 @@ If you encounter the problem of "Disk quota exceeded", don't panic, you can chec
 ```
 myquota
 ```
-* Check the size of each folder
+* Check the size of each folder (result sorted by size)
 ```
-du -h --max-depth 1
+du -h --max-depth 1 | sort -hr
 ```
 * Check file numbers in each folder
 ```
