@@ -75,7 +75,12 @@ Here `chslauncher.sh` and `clc` command calls the same script. Note that you can
 
 >**What do these prompted options mean during installation?**
 > - `Name Your Singularity Folder`: Since you can have multiple singularity environments, you should give a unique name to your singularity folder. **You will use this name to activate your singularity environment.** It's a good practice to set up a new singularity environment for each project.
-> - `cuda version`: This should be based on your project. If not specified, cuda 11.8 works for most cases.
+> - `cuda version`: This should be based on your project. You can choose from:
+>   - **Prebuilt options (Recommended for most cases)**: cuda 11.3, 11.6, 11.8, 12.1
+>   - **Custom CUDA version**: Build any CUDA version from Docker Hub (e.g., 12.4, 12.5, etc.)
+>     - The script will automatically try multiple minor versions to find the best available Docker tag
+>     - Useful for projects requiring specific CUDA versions not in the prebuilt list
+>     - Takes longer to build but provides maximum flexibility
 > - `Size of overlay`: This decides how large and how many python libraries you can install. For LLM or Diffusers projects, I empirically recommand `overlay-50G-10M`.
 > - `Open on demand jupyter notebook?`: The way of running jupyter notebook on hpc is using `open on demand`. Some operations need to be done to enable your conda environment to be recognized by notebook. Type 'y' to let the script do the work for you.
 
@@ -150,6 +155,9 @@ Activate conda inside singularity (and also [activate/create your conda environm
 `se` or `source /ext3/env.sh`
 
 Then you can start testing your python scripts. Just that easy. 
+
+>**Note for Custom CUDA builds**: If you built from a custom CUDA version and find that basic packages like `wget`, `curl`, `git`, `nano` are missing, you can install them using conda: `conda install -c conda-forge wget curl git nano`
+
 >Tips: If you are new to using conda on linux, you can google or prompt chatgpt with `How to create conda environment on linux?` for help.
 
 # Open On Demand Jupyter Notebook 
@@ -218,4 +226,5 @@ After you submit the job, you can check the status of your job by
 squeue -u $USER
 ```
 Anything printed in your code will be written to `slurm-******.out`
+
 
