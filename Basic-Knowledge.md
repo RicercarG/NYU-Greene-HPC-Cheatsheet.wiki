@@ -51,10 +51,31 @@ This is where you will land when you log in. The quota is really small so you sh
 This is where you should store your data. You have a lot of space here, but be aware that the data will be deleted after 60 days if not used. Conda environment for python should be installed in singularity overlays, which is stored in scratch. You will know what it means later.
 
 ### Archive [space2.0TB/files20K]
-This is where you can archive your large data. It's not often used.
-
+This is where you can archive your large data. You should put finished projects here to avoid the files being deleted after 60 days of unuse. Archive is backed up daily so you should also backup important data here. Here is how to do it.
+```
+# You should replace the .tar file name and my_run_dir with your actual path names
+tar cvf $ARCHIVE/simulation_01.tar -C $SCRATCH my_run_dir
+```
 ### Vast [space2TB/files5M]
-Another place to store your data, ideal for high I/O data that may bottleneck on the scratch file system. I don't use it personally.
+Another place to store your data, ideal for high I/O data that may bottleneck on the scratch file system. Good for big datasets that are already packed into large shards (e.g., WebDataset ```.tar```, TFRecord, FFCV, Arrow/Parquet). Use it when you want fast reads across many jobs without pre-staging to each node.
+
+### /state/partition1/job-$SLURM_JOB_ID
+This is per-node, job-local scratch: fast random I/O, low latency, wiped when the job ends. Best for ```.bin/.idx``` corpora (e.g. used for Megatron-LM), ```shuffle=True``` dataloaders, tokenizer builds, mmap/Arrow, multi-GPU jobs, and temporary checkpoints/caches. Treat it as a staging/cache area; always mirror results back to persistent storage. For true in-RAM temp space, use /dev/shm (tmpfs) for small, hot buffers. Here is how you can use it in your ```.sh/.slurm``` SLURM script. Note that this only work when your training data is less than or around 350GB due to the limited space.
+```
+# Set up job-local scratch & caches
+export JOBSCRATCH=/state/partition1/job-$SLURM_JOB_ID
+mkdir -p $JOBSCRATCH/ds $JOBSCRATCH/ckpt $JOBSCRATCH/tmp
+export HF_DATASETS_CACHE=$JOBSCRATCH/hf_cache
+export TRANSFORMERS_CACHE=$JOBSCRATCH/hf_models
+export TMPDIR=$JOBSCRATCH/tmp
+
+# Pre-stage dataset (speeds up random access)
+rsync -a --info=progress2 /vast/$USER/datasets/myproj/ $JOBSCRATCH/ds/
+
+# Train from local scratch; checkpoint locally, mirror to Vast/Scratch in the background
+python train.py --data $JOBSCRATCH/ds --save $JOBSCRATCH/ckpt &
+rsync -a --delete --info=progress2 $JOBSCRATCH/ckpt/ /vast/$USER/checkpoints/myproj/ &
+```
 
 
 
